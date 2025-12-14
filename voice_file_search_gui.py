@@ -28,7 +28,7 @@ def select_folder():
         text=selected_folder if selected_folder else "No folder selected"
     )
 
-# ---------- Search Files (COMMON) ----------
+# ---------- Search Files  ----------
 def search_files(keyword):
     if not selected_folder:
         messagebox.showwarning("Folder Required", "Please select a folder first!")
@@ -80,7 +80,7 @@ def start_text_search():
     search_files(keyword)
 
 
-# ================= GUI =================
+# ================= Interface =================
 
 root = tk.Tk()
 root.title("Voice & Text File Search")
@@ -88,11 +88,9 @@ root.geometry("740x560")
 root.configure(bg="#0f172a")
 root.resizable(False, False)
 
-# ---------- Main Card ----------
 card = tk.Frame(root, bg="#1e293b")
 card.place(relx=0.5, rely=0.5, anchor="center", width=700, height=520)
 
-# ---------- Header ----------
 tk.Label(
     card,
     text="🎤⌨️ Voice & Text File Search System",
@@ -101,7 +99,6 @@ tk.Label(
     fg="#f8fafc"
 ).pack(pady=15)
 
-# ---------- Folder ----------
 tk.Button(
     card,
     text="📁 Select Folder",
@@ -132,7 +129,6 @@ tk.Entry(
     justify="center"
 ).pack(pady=10)
 
-# ---------- Buttons ----------
 btn_frame = tk.Frame(card, bg="#1e293b")
 btn_frame.pack()
 
@@ -158,7 +154,6 @@ tk.Button(
     pady=8
 ).grid(row=0, column=1, padx=10)
 
-# ---------- Results ----------
 result_frame = tk.Frame(card, bg="#1e293b")
 result_frame.pack(pady=15)
 
@@ -179,7 +174,6 @@ result_list.pack()
 
 scrollbar.config(command=result_list.yview)
 
-# ---------- Status ----------
 status_label = tk.Label(
     card,
     text="Idle",
@@ -192,3 +186,4 @@ status_label = tk.Label(
 status_label.pack(fill="x", side="bottom")
 
 root.mainloop()
+
